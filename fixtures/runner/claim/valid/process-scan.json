@@ -1,0 +1,13 @@
+{
+  "jobId": "1b0c5e2a-7d41-4c55-9a3e-2f0c8b6d1e01",
+  "quality": "draft",
+  "leaseSeconds": 300,
+  "bundleBytes": 310522,
+  "bundleSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "previews": false,
+  "reattached": false,
+  "wallId": "a3d27c19-5e8f-4b61-a2d4-7c0e3f9b5a03",
+  "captureId": "6f1e9a40-3b2c-4d8e-8f17-0a5c2e9b7d02",
+  "kind": "process-scan",
+  "requiredMemoryMb": null
+}

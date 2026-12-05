@@ -58,6 +58,7 @@ class RunnerClaim(BaseModel):
             'match-panels',
             'presence',
             'texture-match',
+            'process-scan',
         ]
         | None
     ) = 'splat'

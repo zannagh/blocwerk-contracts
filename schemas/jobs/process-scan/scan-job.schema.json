@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blocwerk.app/contracts/jobs/process-scan/scan-job.schema.json",
+  "title": "ScanJob",
+  "description": "job.json of a 'process-scan' bundle (runner protocol 1.3). The bundle also holds model.json, the wall's active 3D model as stored (UTF-8, no byte order mark), whose SHA-256 is model.sha256. Readers ignore fields not listed here.",
+  "type": "object",
+  "required": [
+    "schema",
+    "jobId",
+    "scanId",
+    "wallId",
+    "model",
+    "requestedBy"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "blocwerk-scan-job/1"
+    },
+    "jobId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "scanId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The scan package's scanId. Ids compare as uuids: upper and lower case are the same."
+    },
+    "wallId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "model": {
+      "$ref": "#/$defs/scanModel"
+    },
+    "photos": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/scanPhoto"
+      },
+      "description": "The package's panel photos chosen for the update; may be empty. Names are unique (compared without case), and so are panels."
+    },
+    "requestedBy": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The user the import acts as (the admin who started the job, or who retried it or uploaded a result by hand)."
+    },
+    "requestedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "options": {
+      "$ref": "#/$defs/scanOptions"
+    }
+  },
+  "$defs": {
+    "scanModel": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The wall's active model when the job started; the result must name the same."
+        },
+        "file": {
+          "type": "string",
+          "const": "model.json"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of model.json's bytes, lower-case hex."
+        }
+      },
+      "additionalProperties": true
+    },
+    "scanPhoto": {
+      "type": "object",
+      "required": [
+        "file",
+        "name",
+        "col",
+        "row"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[^/\\\\:][^\\\\:]*$",
+          "description": "The photo's package name (for example photos/p01.heic); HEIC or JPEG, not converted by the server."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^/\\\\:]+$",
+          "description": "The file name without folder and extension. The result carries the photo as photos/<name>.jpg, same case."
+        },
+        "col": {
+          "type": "integer",
+          "description": "Panel column; (0, 0) is the centre panel, columns to the right."
+        },
+        "row": {
+          "type": "integer",
+          "description": "Panel row; rows down."
+        }
+      },
+      "additionalProperties": true
+    },
+    "scanOptions": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "placeByMarkers": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Place the model in the scan by its marker sheets. Absent: true."
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

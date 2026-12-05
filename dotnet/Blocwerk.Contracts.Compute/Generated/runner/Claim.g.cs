@@ -124,5 +124,7 @@ namespace Blocwerk.Contracts.Compute.Runner
         public const string Presence = "presence";
 
         public const string TextureMatch = "texture-match";
+
+        public const string ProcessScan = "process-scan";
     }
 }

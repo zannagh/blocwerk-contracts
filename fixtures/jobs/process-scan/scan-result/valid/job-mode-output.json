@@ -1,0 +1,82 @@
+{
+  "schema": "blocwerk-scan-result/1",
+  "jobId": "1b0c5e2a-7d41-4c55-9a3e-2f0c8b6d1e01",
+  "scanId": "6f1e9a40-3b2c-4d8e-8f17-0a5c2e9b7d02",
+  "model": {
+    "id": "9c4a1d7e-2f6b-4c83-b5e9-1d8a4c2f6e04",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "pipelineVersion": "scan-process 0.1.0 (122dca5)",
+  "files": [
+    {
+      "name": "poses.json",
+      "bytes": 11209340,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "name": "ortho/facets-world.json",
+      "bytes": 408,
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "name": "ortho/facet-0.jpg",
+      "bytes": 10268269,
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    {
+      "name": "photos/photos.json",
+      "bytes": 9567,
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+      "name": "photos/p01.jpg",
+      "bytes": 3785887,
+      "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "name": "photos/p02.jpg",
+      "bytes": 3413186,
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "name": "place/model.json",
+      "bytes": 301200,
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "name": "place/placement.json",
+      "bytes": 1210,
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "name": "web/mesh.gltf.json",
+      "bytes": 4120334,
+      "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    {
+      "name": "web/mesh-texture.jpg",
+      "bytes": 2048211,
+      "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    {
+      "name": "viewer/viewer.json",
+      "bytes": 88213,
+      "sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    {
+      "name": "viewer/tiles/p01/x1/0_0.webp",
+      "bytes": 52311,
+      "sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+    },
+    {
+      "name": "viewer/mesh/0.bwm",
+      "bytes": 120334,
+      "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+    },
+    {
+      "name": "cloud/point-cloud.ply",
+      "bytes": 292651032,
+      "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+    }
+  ]
+}
