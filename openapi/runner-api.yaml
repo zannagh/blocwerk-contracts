@@ -131,8 +131,8 @@ paths:
       summary: List the files of the scan a 'process-scan' claim holds (runner protocol 1.3).
       description: |
         The scan package is not zipped again (several GB): the runner fetches its manifest and every file it names
-        one by one. Answers only while the job is claimed or running. The server's eligibility rules for this kind
-        (which runners may take it) are still being settled; the routes and documents here are not expected to change.
+        one by one. Answers only while the job is claimed or running. Only the wall's own runner, or an installation
+        runner as the fallback, ever holds such a claim (docs/protocol.md §1.4).
       parameters:
         - $ref: "#/components/parameters/JobId"
         - $ref: "#/components/parameters/ClaimToken"

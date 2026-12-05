@@ -15,8 +15,7 @@ This document replaces blocwerk's `docker/compute-jobs-protocol.md` (which cover
 envelope) and the runner sections of `docker/splat-worker/README.md`. It describes what the code does as of blocwerk
 `main` at `b3bde069` plus `staging-o7` at `373676d3` (runner protocol 1.1). Runner protocol 1.2 (the recognition kinds, §1.4/§1.5)
 is specified here ahead of its implementation (blocwerk recognition queue, PRs R2–R6). Runner protocol 1.3 (the
-`process-scan` kind, §1.4) follows blocwerk `docs/scan-processing.md` on `main`; which runners may take that kind is
-still being settled on the server and may change.
+`process-scan` kind, §1.4) follows blocwerk `docs/scan-processing.md`.
 
 ---
 
@@ -136,7 +135,7 @@ the other way round) stay compatible (see [`versioning.md`](versioning.md)).
 | `match-panels` | 1.2 | same | envelope: `left`, `right`, `request` ([`match-request`](../schemas/jobs/recognition/match-request.schema.json)) | `result` = [`match-result`](../schemas/jobs/recognition/match-result.schema.json) |
 | `presence` | 1.2 | same | envelope: `old`, `new`, `request` ([`presence-request`](../schemas/jobs/recognition/presence-request.schema.json)) | `result` = [`presence-result`](../schemas/jobs/recognition/presence-result.schema.json) |
 | `texture-match` | 1.2 | same | envelope: `photo`, `texture`, optional `mask`, `request` ([`texture-match-request`](../schemas/jobs/recognition/texture-match-request.schema.json)) | `result` = [`texture-match-result`](../schemas/jobs/recognition/texture-match-result.schema.json) |
-| `process-scan` | 1.3 | the server's eligibility rule for scans (below) | [`layouts/scan-bundle`](../schemas/layouts/scan-bundle.schema.json): `job.json` ([`jobs/process-scan/scan-job`](../schemas/jobs/process-scan/scan-job.schema.json)), `model.json`; the scan's files through `GET …/scan` ([`runner/scan-files`](../schemas/runner/scan-files.schema.json)) | zip, [`layouts/scan-result`](../schemas/layouts/scan-result.schema.json): `result.json` ([`jobs/process-scan/scan-result`](../schemas/jobs/process-scan/scan-result.schema.json)) + the pipeline's output, ≤ 2 GiB |
+| `process-scan` | 1.3 | the wall's own runner first, an installation runner only as fallback (below) | [`layouts/scan-bundle`](../schemas/layouts/scan-bundle.schema.json): `job.json` ([`jobs/process-scan/scan-job`](../schemas/jobs/process-scan/scan-job.schema.json)), `model.json`; the scan's files through `GET …/scan` ([`runner/scan-files`](../schemas/runner/scan-files.schema.json)) | zip, [`layouts/scan-result`](../schemas/layouts/scan-result.schema.json): `result.json` ([`jobs/process-scan/scan-result`](../schemas/jobs/process-scan/scan-result.schema.json)) + the pipeline's output, ≤ 2 GiB |
 
 Kinds other than `splat` are claimed at quality `draft` and never get previews. The server rebuilds every bundle it
 sends: entries are allow-listed, photos are metadata-stripped (no GPS, no serials) and stored uncompressed.
@@ -187,8 +186,9 @@ names: `result.json`, `poses.json` (its `scanId` the job's), optional copies of 
 fails the job with the reason. Failures: `retryable: false` for a scan that cannot be processed (too few camera
 positions, the model does not fit, a photo cannot be placed), `retryable: true` for a passing problem, `unreachable`
 when the runner gave up reaching the server, `shutdown` when the runner stops (the job goes on from its last
-finished stage on the next claim). A run takes hours: the server gives this kind its own run budget. Which runners may
-take it is the server's eligibility rule for scans, still being settled (a scan shows the inside of a home or gym).
+finished stage on the next claim). A run takes hours: the server gives this kind its own run budget.
+
+Which runners may take it: the wall's own runner (assigned to the wall by one of its admins) first; an installation runner (owned by a site admin and shared with other walls by a site admin) only as the fallback, decided at each claim, while no own runner of that wall that processes scans is online, not paused and idle; a runner shared by anyone else, or another user's private runner, never, whatever a wall approved (a scan shows the inside of a home or gym).
 
 ### 1.5 Instance runner
 
