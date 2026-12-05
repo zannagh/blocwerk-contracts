@@ -127,9 +127,10 @@
         "markers",
         "match-panels",
         "presence",
-        "texture-match"
+        "texture-match",
+        "process-scan"
       ],
-      "description": "The job kind; equal to the capability that lets a runner claim it. 'splat-prepare' / 'splat-finish' (runner protocol 1.1) have a runner envelope as bundle and result. The six recognition kinds (runner protocol 1.2) have a runner envelope with service 'recognition' as bundle and a JSON document as result."
+      "description": "The job kind; equal to the capability that lets a runner claim it. 'splat-prepare' / 'splat-finish' (runner protocol 1.1) have a runner envelope as bundle and result. The six recognition kinds (runner protocol 1.2) have a runner envelope with service 'recognition' as bundle and a JSON document as result. 'process-scan' (runner protocol 1.3) has layouts/scan-bundle as bundle, the scan's files through GET .../scan, and layouts/scan-result as result."
     }
   },
   "additionalProperties": true

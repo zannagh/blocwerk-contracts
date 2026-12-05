@@ -1,0 +1,16 @@
+{
+  "schema": "blocwerk-scan-result/1",
+  "jobId": "1b0c5e2a-7d41-4c55-9a3e-2f0c8b6d1e01",
+  "scanId": "6f1e9a40-3b2c-4d8e-8f17-0a5c2e9b7d02",
+  "model": {
+    "id": "9c4a1d7e-2f6b-4c83-b5e9-1d8a4c2f6e04",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "pipelineVersion": "scan-process 0.1.0 (122dca5)",
+  "files": [
+    {
+      "name": "poses.json",
+      "bytes": 1
+    }
+  ]
+}

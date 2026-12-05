@@ -4,7 +4,7 @@ How the Blocwerk app talks to the machines that do its heavy work. There are two
 
 | API | direction | who | spec |
 |---|---|---|---|
-| **Runner API** (runner protocol 1.2) | the runner pulls from the app | 3D/compute runners (`gpurunner`, in a home, on a GPU box, someone else's machine) and recognition runners (the always-on instance runner, optional external ones) | [`openapi/runner-api.yaml`](../openapi/runner-api.yaml) |
+| **Runner API** (runner protocol 1.3) | the runner pulls from the app | 3D/compute runners (`gpurunner`, in a home, on a GPU box, someone else's machine) and recognition runners (the always-on instance runner, optional external ones) | [`openapi/runner-api.yaml`](../openapi/runner-api.yaml) |
 | **Compute job API** (`blocwerk-compute/1`) | the app pushes to a worker | `wall-geometry`, `splat-worker` (next to the app, or reachable by URL) | [`openapi/compute-job-api.yaml`](../openapi/compute-job-api.yaml) |
 
 The payloads of both are JSON Schemas in [`schemas/`](../schemas); zip bundles and results are described as entry
@@ -14,7 +14,9 @@ change: [`versioning.md`](versioning.md). Where the code and older docs disagree
 This document replaces blocwerk's `docker/compute-jobs-protocol.md` (which covered the compute job API and the runner
 envelope) and the runner sections of `docker/splat-worker/README.md`. It describes what the code does as of blocwerk
 `main` at `b3bde069` plus `staging-o7` at `373676d3` (runner protocol 1.1). Runner protocol 1.2 (the recognition kinds, §1.4/§1.5)
-is specified here ahead of its implementation (blocwerk recognition queue, PRs R2–R6).
+is specified here ahead of its implementation (blocwerk recognition queue, PRs R2–R6). Runner protocol 1.3 (the
+`process-scan` kind, §1.4) follows blocwerk `docs/scan-processing.md` on `main`; which runners may take that kind is
+still being settled on the server and may change.
 
 ---
 
@@ -134,6 +136,7 @@ the other way round) stay compatible (see [`versioning.md`](versioning.md)).
 | `match-panels` | 1.2 | same | envelope: `left`, `right`, `request` ([`match-request`](../schemas/jobs/recognition/match-request.schema.json)) | `result` = [`match-result`](../schemas/jobs/recognition/match-result.schema.json) |
 | `presence` | 1.2 | same | envelope: `old`, `new`, `request` ([`presence-request`](../schemas/jobs/recognition/presence-request.schema.json)) | `result` = [`presence-result`](../schemas/jobs/recognition/presence-result.schema.json) |
 | `texture-match` | 1.2 | same | envelope: `photo`, `texture`, optional `mask`, `request` ([`texture-match-request`](../schemas/jobs/recognition/texture-match-request.schema.json)) | `result` = [`texture-match-result`](../schemas/jobs/recognition/texture-match-result.schema.json) |
+| `process-scan` | 1.3 | the server's eligibility rule for scans (below) | [`layouts/scan-bundle`](../schemas/layouts/scan-bundle.schema.json): `job.json` ([`jobs/process-scan/scan-job`](../schemas/jobs/process-scan/scan-job.schema.json)), `model.json`; the scan's files through `GET …/scan` ([`runner/scan-files`](../schemas/runner/scan-files.schema.json)) | zip, [`layouts/scan-result`](../schemas/layouts/scan-result.schema.json): `result.json` ([`jobs/process-scan/scan-result`](../schemas/jobs/process-scan/scan-result.schema.json)) + the pipeline's output, ≤ 2 GiB |
 
 Kinds other than `splat` are claimed at quality `draft` and never get previews. The server rebuilds every bundle it
 sends: entries are allow-listed, photos are metadata-stripped (no GPS, no serials) and stored uncompressed.
@@ -164,6 +167,28 @@ the claim's optional `runSeconds` (additive, integer >= 1) is the run budget: th
 is exceeded; an older server omits it and the runner falls back to its own budget. The server defaults: `outline-holds`
 60 s + 0.5 s per seed, capped at 15 min; `detect-holds@2` 90 s per photo; the other recognition kinds 60 s + 3 s per
 megapixel, capped at 5 min; the background lane 30 min. Attempts: 2 interactive, 3 background.
+
+**`process-scan` (1.3).** A scan package (video, depth, photos; several GB) processed by the scan pipeline into one
+result zip that the server turns into a wall update. The bundle is small: `job.json` (ids, the wall's model by id and
+SHA-256, the chosen panel photos with their panels, who started it, options) and `model.json`, the wall's active model
+as stored (its SHA-256 is over those bytes). The scan itself is not zipped again; the runner fetches it file by file:
+
+- `GET /api/runners/jobs/{jobId}/scan`: the manifest's size and hash and every package file (`name`, `bytes`, `sha256`).
+- `GET …/scan/manifest`: `manifest.json` as uploaded. `GET …/scan/files/{name}`: one file by its package name;
+  `Range: bytes=N-` / `bytes=N-M` answer `206` (a stopped download goes on), `X-Content-SHA256` carries the file's
+  hash (check it over the whole file). A name not in the manifest is `404`; the routes answer only while the job is
+  claimed or running, with the usual `404` / `410`.
+
+The result zip (`PUT …/result`, also uploadable by a wall admin by hand) is at most 2 GiB, 6 GiB unpacked and 20 000
+entries; `result.json` lists every other entry with its size and SHA-256, and names the job's ids and model. Allowed
+names: `result.json`, `poses.json` (its `scanId` the job's), optional copies of `job.json` / `model.json`, and
+`ortho/`, `photos/` (`photos.json` and `<name>.jpg`, JPEG, for every photo of the job), `place/`, `web/` or `mesh/`,
+`viewer/`, `cloud/`; anything else refuses the zip. Ids compare as uuids (case does not matter). A refused result
+fails the job with the reason. Failures: `retryable: false` for a scan that cannot be processed (too few camera
+positions, the model does not fit, a photo cannot be placed), `retryable: true` for a passing problem, `unreachable`
+when the runner gave up reaching the server, `shutdown` when the runner stops (the job goes on from its last
+finished stage on the next claim). A run takes hours: the server gives this kind its own run budget. Which runners may
+take it is the server's eligibility rule for scans, still being settled (a scan shows the inside of a home or gym).
 
 ### 1.5 Instance runner
 

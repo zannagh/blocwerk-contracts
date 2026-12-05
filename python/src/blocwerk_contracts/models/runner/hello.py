@@ -8,11 +8,11 @@ from pydantic import BaseModel, ConfigDict, Field, RootModel
 
 
 class Capability(
-    RootModel[Literal['splat', 'textures', 'detect-holds', 'register-panels', 'splat-prepare', 'splat-finish', 'detect-holds@2', 'outline-holds', 'markers', 'match-panels', 'presence', 'texture-match']]
+    RootModel[Literal['splat', 'textures', 'detect-holds', 'register-panels', 'splat-prepare', 'splat-finish', 'detect-holds@2', 'outline-holds', 'markers', 'match-panels', 'presence', 'texture-match', 'process-scan']]
 ):
-    root: Literal['splat', 'textures', 'detect-holds', 'register-panels', 'splat-prepare', 'splat-finish', 'detect-holds@2', 'outline-holds', 'markers', 'match-panels', 'presence', 'texture-match']
+    root: Literal['splat', 'textures', 'detect-holds', 'register-panels', 'splat-prepare', 'splat-finish', 'detect-holds@2', 'outline-holds', 'markers', 'match-panels', 'presence', 'texture-match', 'process-scan']
     """
-    A job kind a runner may advertise. 'splat-prepare' / 'splat-finish': added in runner protocol 1.1 (blocwerk staging-o7, prs #239/#240; not on main yet). Runner protocol 1.2 adds the recognition kinds 'detect-holds@2', 'outline-holds', 'markers', 'match-panels', 'presence' and 'texture-match' (runner envelope bundle, inline JSON result); an instance runner may advertise these only.
+    A job kind a runner may advertise. 'splat-prepare' / 'splat-finish': added in runner protocol 1.1 (blocwerk staging-o7, prs #239/#240; not on main yet). Runner protocol 1.2 adds the recognition kinds 'detect-holds@2', 'outline-holds', 'markers', 'match-panels', 'presence' and 'texture-match' (runner envelope bundle, inline JSON result); an instance runner may advertise these only. Runner protocol 1.3 adds 'process-scan': a scan package processed into a result zip (bundle layouts/scan-bundle, scan files through GET .../scan, result layouts/scan-result); which runners may take it (own runners of the wall, instance runners) is the server's eligibility rule, still being settled.
     """
 
 
