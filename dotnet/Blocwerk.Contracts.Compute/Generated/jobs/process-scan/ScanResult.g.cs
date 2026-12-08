@@ -67,7 +67,7 @@ namespace Blocwerk.Contracts.Compute.Jobs.ProcessScan
     }
 
     /// <summary>
-    /// result.json, the first entry of a 'process-scan' result zip (runner protocol 1.3; layouts/scan-result lists the other entries). Every entry other than result.json, folders and the optional job.json / model.json copies is listed once in files, with its size and SHA-256; the server refuses the zip when the listing, a size or a hash does not match, or when the ids or the model are not the job's.
+    /// result.json, the first entry of a 'process-scan' result zip (runner protocol 1.3; layouts/scan-result lists the other entries). Every entry other than result.json, folders and the optional job.json / model.json copies is listed once in files, with its size and SHA-256; the upload is taken when it is a zip with result.json; the full check runs at import, and a listing, size or hash that does not match, or ids or a model that are not the job's, fail the job with the reason.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.6.1.0 (Newtonsoft.Json v13.0.0.0)")]
     public partial record ScanResult

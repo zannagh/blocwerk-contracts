@@ -2,15 +2,19 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://blocwerk.app/contracts/layouts/scan-result.schema.json",
   "title": "ScanResultLayout",
-  "description": "PUT .../result of a 'process-scan' job (runner protocol 1.3; also the zip a wall admin uploads by hand): result.json (jobs/process-scan/scan-result) and the pipeline's output. At most 2 GiB as uploaded, 6 GiB unpacked and 20 000 entries; names use '/', no leading '/', no '..', no backslash, no drive letter, no links. Folders (names ending in '/') are allowed and ignored; any other name refuses the zip. photos/ must hold photos.json and <name>.jpg (JPEG) for every photo of job.json; poses.json, when present, names the job's scan; job.json and model.json are optional copies of the bundle (checked, not stored). The instance is the list of the zip's entry names.",
+  "description": "PUT .../result of a 'process-scan' job (runner protocol 1.3; also the zip a wall admin uploads by hand): result.json (jobs/process-scan/scan-result) and the pipeline's output. At most 2 GiB as uploaded, 6 GiB unpacked and 20 000 entries; names use '/', at most 512 characters, no leading '/', no empty, '.' or '..' segment, no backslash, no ':', no links. Folders (names ending in '/') are allowed and ignored; any other name refuses the zip. When job.json lists photos, photos/ must hold photos.json and <name>.jpg (JPEG) for every one of them (a schema of names cannot check that; the server does at import); poses.json, when present, names the job's scan; job.json and model.json are optional copies of the bundle (checked, not stored). The instance is the list of the zip's entry names.",
   "type": "array",
   "maxItems": 20000,
   "items": {
     "type": "string",
+    "maxLength": 512,
     "not": {
-      "pattern": "(^/)|(^|/)\\.\\.(/|$)|\\\\|^[A-Za-z]:"
+      "pattern": "(^/)|(^|/)\\.{1,2}(/|$)|//|\\\\|:"
     },
     "anyOf": [
+      {
+        "pattern": "/$"
+      },
       {
         "enum": [
           "result.json",
@@ -29,11 +33,6 @@
     {
       "contains": {
         "const": "result.json"
-      }
-    },
-    {
-      "contains": {
-        "const": "photos/photos.json"
       }
     }
   ]

@@ -173,7 +173,7 @@ SHA-256, the chosen panel photos with their panels, who started it, options) and
 as stored (its SHA-256 is over those bytes). The scan itself is not zipped again; the runner fetches it file by file:
 
 - `GET /api/runners/jobs/{jobId}/scan`: the manifest's size and hash and every package file (`name`, `bytes`, `sha256`).
-- `GET …/scan/manifest`: `manifest.json` as uploaded. `GET …/scan/files/{name}`: one file by its package name;
+- `GET …/scan/manifest`: `manifest.json` as uploaded, always whole (no `Range`). `GET …/scan/files/{name}`: one file by its package name;
   `Range: bytes=N-` / `bytes=N-M` answer `206` (a stopped download goes on), `X-Content-SHA256` carries the file's
   hash (check it over the whole file). A name not in the manifest is `404`; the routes answer only while the job is
   claimed or running, with the usual `404` / `410`.
@@ -181,8 +181,10 @@ as stored (its SHA-256 is over those bytes). The scan itself is not zipped again
 The result zip (`PUT …/result`, also uploadable by a wall admin by hand) is at most 2 GiB, 6 GiB unpacked and 20 000
 entries; `result.json` lists every other entry with its size and SHA-256, and names the job's ids and model. Allowed
 names: `result.json`, `poses.json` (its `scanId` the job's), optional copies of `job.json` / `model.json`, and
-`ortho/`, `photos/` (`photos.json` and `<name>.jpg`, JPEG, for every photo of the job), `place/`, `web/` or `mesh/`,
-`viewer/`, `cloud/`; anything else refuses the zip. Ids compare as uuids (case does not matter). A refused result
+`ortho/`, `photos/` (when the job has photos: `photos.json` and `<name>.jpg`, JPEG, for every one), `place/`, `web/` or `mesh/`,
+`viewer/`, `cloud/`; names of at most 512 characters, no empty, `.` or `..` segment, no `:`, `\` or leading `/`;
+folder entries are ignored; anything else refuses the zip. The upload itself is only checked for being a zip with
+`result.json`; the rest is checked at import. Ids compare as uuids (case does not matter). A refused result
 fails the job with the reason. Failures: `retryable: false` for a scan that cannot be processed (too few camera
 positions, the model does not fit, a photo cannot be placed), `retryable: true` for a passing problem, `unreachable`
 when the runner gave up reaching the server, `shutdown` when the runner stops (the job goes on from its last
