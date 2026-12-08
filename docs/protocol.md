@@ -36,9 +36,9 @@ pushes: everything a runner does starts with its own request.
   10 s). A throttled call gets `429` with `Retry-After: 10`.
 - Every job-scoped call re-checks eligibility (runner not revoked, owner still administers the wall, approval still
   valid). A runner that lost the right gets `410` at its next call.
-- The API is mapped whenever recognition is on (always, from 1.2). `RUNNERS__MODE=off` then only stops the 3D kinds
-  (`splat`, `textures`, `splat-prepare`, `splat-finish`) from being offered and hides runner sign-up; before 1.2 it
-  unmapped the whole API.
+- The API is mapped whenever recognition is on (always, from 1.2). `RUNNERS__MODE=off` then stops the 3D kinds
+  (`splat`, `textures`, `splat-prepare`, `splat-finish`) and `process-scan` (1.3) from being offered, makes the scan file
+  routes answer `410` (`over`), and hides runner sign-up; before 1.2 it unmapped the whole API.
 - The instance runner authenticates with a key from the deployment, not a `bwr_` key (§1.5).
 
 ### 1.2 Lifecycle
@@ -176,7 +176,8 @@ as stored (its SHA-256 is over those bytes). The scan itself is not zipped again
 - `GET …/scan/manifest`: `manifest.json` as uploaded, always whole (no `Range`). `GET …/scan/files/{name}`: one file by its package name;
   `Range: bytes=N-` / `bytes=N-M` answer `206` (a stopped download goes on), `X-Content-SHA256` carries the file's
   hash (check it over the whole file). A name not in the manifest is `404`; the routes answer only while the job is
-  claimed or running, with the usual `404` / `410`.
+  claimed or running, with the usual `404` / `410`; their rate limits are their own (4000 per 10 s per address, 2000 per
+  runner). A scan removed while its job runs ends the job (`410`, `over`).
 
 The result zip (`PUT …/result`, also uploadable by a wall admin by hand) is at most 2 GiB, 6 GiB unpacked and 20 000
 entries; `result.json` lists every other entry with its size and SHA-256, and names the job's ids and model. Allowed

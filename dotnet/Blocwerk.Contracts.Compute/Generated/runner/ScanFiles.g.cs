@@ -55,6 +55,9 @@ namespace Blocwerk.Contracts.Compute.Runner
         [System.Text.Json.Serialization.JsonPropertyName("scanId")]
         public System.Guid ScanId { get; init; } = default!;
 
+        /// <summary>
+        /// The size of manifest.json as uploaded. Never 0: a scan whose manifest is gone (removed while its job ran) is not listed; its job fails and the route answers 410 (over).
+        /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("manifestBytes")]
         public int ManifestBytes { get; init; } = default!;
 

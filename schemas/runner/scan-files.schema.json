@@ -17,7 +17,8 @@
     },
     "manifestBytes": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "description": "The size of manifest.json as uploaded. Never 0: a scan whose manifest is gone (removed while its job ran) is not listed; its job fails and the route answers 410 (over)."
     },
     "manifestSha256": {
       "type": "string",

@@ -35,6 +35,9 @@ class ScanFiles(BaseModel):
     )
     scan_id: Annotated[UUID, Field(alias='scanId')]
     manifest_bytes: Annotated[int, Field(alias='manifestBytes', ge=1)]
+    """
+    The size of manifest.json as uploaded. Never 0: a scan whose manifest is gone (removed while its job ran) is not listed; its job fails and the route answers 410 (over).
+    """
     manifest_sha256: Annotated[
         str, Field(alias='manifestSha256', pattern='^[0-9a-f]{64}$')
     ]
