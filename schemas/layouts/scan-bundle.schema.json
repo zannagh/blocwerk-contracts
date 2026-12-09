@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blocwerk.app/contracts/layouts/scan-bundle.schema.json",
+  "title": "ScanBundleLayout",
+  "description": "GET .../bundle of a 'process-scan' job (runner protocol 1.3): job.json (jobs/process-scan/scan-job) and model.json, the wall's active 3D model as stored. The scan's own files are not in it (several GB): they come through GET .../scan. The instance is the list of the zip's entry names.",
+  "type": "array",
+  "items": {
+    "type": "string",
+    "enum": [
+      "job.json",
+      "model.json"
+    ]
+  },
+  "uniqueItems": true,
+  "minItems": 2,
+  "maxItems": 2
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blocwerk.app/contracts/runner/scan-files.schema.json",
+  "title": "ScanFiles",
+  "description": "GET /api/runners/jobs/{jobId}/scan of a 'process-scan' claim (runner protocol 1.3): the scan package's manifest and every file it names (files[] and rawFiles[] of the manifest), each fetched with GET .../scan/manifest and GET .../scan/files/{name}.",
+  "type": "object",
+  "required": [
+    "scanId",
+    "manifestBytes",
+    "manifestSha256",
+    "files"
+  ],
+  "properties": {
+    "scanId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "manifestBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The size of manifest.json as uploaded. Never 0: a scan whose manifest is gone (removed while its job ran) is not listed; its job fails and the route answers 410 (over)."
+    },
+    "manifestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scanFile"
+      }
+    }
+  },
+  "$defs": {
+    "scanFile": {
+      "type": "object",
+      "required": [
+        "name",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[^/\\\\:][^\\\\:]*$",
+          "description": "The package name, relative, with '/' (for example video/seg0-000.mov). A reader refuses '..' and other unsafe names."
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Over the whole file; also sent as X-Content-SHA256 on every answer of .../scan/files/{name}."
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

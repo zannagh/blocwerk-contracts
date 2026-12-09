@@ -1,0 +1,22 @@
+{
+  "scanId": "6f1e9a40-3b2c-4d8e-8f17-0a5c2e9b7d02",
+  "manifestBytes": 182044,
+  "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "files": [
+    {
+      "name": "video/seg0-000.mov",
+      "bytes": 2112345678,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "name": "depth/f000006.png",
+      "bytes": 98211,
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "name": "photos/p01.heic",
+      "bytes": 2311422,
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ]
+}

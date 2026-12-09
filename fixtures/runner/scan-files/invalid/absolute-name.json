@@ -1,0 +1,12 @@
+{
+  "scanId": "6f1e9a40-3b2c-4d8e-8f17-0a5c2e9b7d02",
+  "manifestBytes": 182044,
+  "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "files": [
+    {
+      "name": "/etc/passwd",
+      "bytes": 1,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

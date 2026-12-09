@@ -1,0 +1,17 @@
+[
+  "result.json",
+  "poses.json",
+  "ortho/facets-world.json",
+  "ortho/facet-0.jpg",
+  "photos/photos.json",
+  "photos/p01.jpg",
+  "photos/p02.jpg",
+  "place/model.json",
+  "place/placement.json",
+  "web/mesh.gltf.json",
+  "web/mesh-texture.jpg",
+  "viewer/viewer.json",
+  "viewer/tiles/p01/x1/0_0.webp",
+  "viewer/mesh/0.bwm",
+  "cloud/point-cloud.ply"
+]

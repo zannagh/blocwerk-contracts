@@ -5,7 +5,7 @@
 | thing | version | where it is visible on the wire |
 |---|---|---|
 | this repository (schemas, OpenAPI, generated packages) | semver tag `vX.Y.Z` | the NuGet / wheel version consumers pin |
-| runner protocol | `MAJOR.MINOR` (today **1.2**) | **not on the wire yet**: negotiated through `capabilities` and response fields (below) |
+| runner protocol | `MAJOR.MINOR` (today **1.3**) | **not on the wire yet**: negotiated through `capabilities` and response fields (below) |
 | compute job API | `blocwerk-compute/N` (today 1) | `GET /health` → `protocol` |
 | each job document | `"version": N` inside the document | `train.json`, `textures-job.json`, `holds-job.json`, `register-job.json`, holds / panels results, `parts.json` (all 1 today, as are the recognition request and result documents; `prepared.json` is 2 and server-internal) |
 
@@ -16,6 +16,7 @@ The runner protocol history:
 | 1.0 | hello / claim / bundle / progress / result / preview / fail; kinds `splat`, `textures`, `detect-holds`, `register-panels`; pause | `main` |
 | 1.1 | kinds `splat-prepare`, `splat-finish`; the runner envelope; per-kind result caps | `staging-o7` (PRs #239, #240) |
 | 1.2 | recognition kinds `detect-holds@2`, `outline-holds`, `markers`, `match-panels`, `presence`, `texture-match` (envelope `service: "recognition"`); `GET /api/runners/models/{sha256}`; the instance runner; `leaseSeconds` per lane and the optional claim field `runSeconds` (the run budget); API mapped whenever recognition is on (repository `v0.2.0`) | recognition queue, PRs R2–R6 |
+| 1.3 | kind `process-scan`: bundle `job.json` + `model.json`, the scan's files through `GET /api/runners/jobs/{jobId}/scan`, `…/scan/manifest`, `…/scan/files/{name}` (Range, `X-Content-SHA256`), a result zip with `result.json` | `docs/scan-processing.md` |
 
 ## Rules
 
