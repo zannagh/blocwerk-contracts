@@ -42,7 +42,7 @@ runner) or a test literal, where running the producer needs a GPU, a database or
 | `jobs/process-scan/scan-job/*` | derived | the `job.json` example and field rules of blocwerk `docs/scan-processing.md` (ids made up) |
 | `jobs/process-scan/scan-result/valid/job-mode-output.json` | derived | `scan-job pack` of the scan pipeline: the file names it writes, sizes of a real run, hashes and ids made up |
 | `runner/scan-files/*`, `layouts/scan-bundle/*`, `layouts/scan-result/*` | derived | blocwerk `docs/scan-processing.md` (routes and allowed names) and the scan runner's reader |
-| `runner/claim/valid/process-scan.json`, `runner/hello/valid/scan-runner.json`, `runner/failure/valid/scan-refused.json` | derived | the scan runner's hello and fail bodies; the claim shape as for the other kinds |
+| `runner/claim/valid/process-scan.json`, `runner/hello/valid/scan-runner.json`, `runner/hello/valid/scan-runner-create.json`, `runner/failure/valid/scan-refused.json` | derived | the scan runner's hello and fail bodies; the claim shape as for the other kinds |
 
 To re-capture: run the producers from a blocwerk checkout (wall-geometry and splat-worker requirements installed) and
 copy the output here unedited.
