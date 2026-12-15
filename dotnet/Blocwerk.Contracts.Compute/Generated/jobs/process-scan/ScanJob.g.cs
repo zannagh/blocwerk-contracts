@@ -106,7 +106,7 @@ namespace Blocwerk.Contracts.Compute.Jobs.ProcessScan
     }
 
     /// <summary>
-    /// job.json of a 'process-scan' bundle (runner protocol 1.3). The bundle also holds model.json, the wall's active 3D model as stored (UTF-8, no byte order mark), whose SHA-256 is model.sha256. Readers ignore fields not listed here.
+    /// job.json of a 'process-scan' bundle (runner protocol 1.3). An update job (no mode) also names model, the wall's active 3D model as stored; the bundle then holds model.json (UTF-8, no byte order mark), whose SHA-256 is model.sha256. A create job (mode 'create') is for a wall that has no 3D model yet: it carries no model, the bundle holds job.json only, and the runner proposes the wall's first model from the scan. Readers ignore fields not listed here.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.6.1.0 (Newtonsoft.Json v13.0.0.0)")]
     public partial record ScanJob
@@ -127,8 +127,17 @@ namespace Blocwerk.Contracts.Compute.Jobs.ProcessScan
         [System.Text.Json.Serialization.JsonPropertyName("wallId")]
         public System.Guid WallId { get; init; } = default!;
 
+        /// <summary>
+        /// What the job does. Absent: place the stored model in the scan and update the wall (model is required). 'create': the wall has no model; the runner builds the first one from the scan (model is absent).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("mode")]
+        public string? Mode { get; init; } = default!;
+
+        /// <summary>
+        /// The wall's active model when the job started. Required unless mode is 'create'; absent in a create job.
+        /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("model")]
-        public ScanModel Model { get; init; } = new ScanModel();
+        public ScanModel? Model { get; init; } = default!;
 
         /// <summary>
         /// The package's panel photos chosen for the update; may be empty. Names are unique (compared without case), and so are panels.

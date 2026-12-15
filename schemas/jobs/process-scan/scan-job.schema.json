@@ -2,14 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://blocwerk.app/contracts/jobs/process-scan/scan-job.schema.json",
   "title": "ScanJob",
-  "description": "job.json of a 'process-scan' bundle (runner protocol 1.3). The bundle also holds model.json, the wall's active 3D model as stored (UTF-8, no byte order mark), whose SHA-256 is model.sha256. Readers ignore fields not listed here.",
+  "description": "job.json of a 'process-scan' bundle (runner protocol 1.3). An update job (no mode) also names model, the wall's active 3D model as stored; the bundle then holds model.json (UTF-8, no byte order mark), whose SHA-256 is model.sha256. A create job (mode 'create') is for a wall that has no 3D model yet: it carries no model, the bundle holds job.json only, and the runner proposes the wall's first model from the scan. Readers ignore fields not listed here.",
   "type": "object",
   "required": [
     "schema",
     "jobId",
     "scanId",
     "wallId",
-    "model",
     "requestedBy"
   ],
   "properties": {
@@ -30,8 +29,20 @@
       "type": "string",
       "format": "uuid"
     },
+    "mode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "create",
+        null
+      ],
+      "description": "What the job does. Absent: place the stored model in the scan and update the wall (model is required). 'create': the wall has no model; the runner builds the first one from the scan (model is absent)."
+    },
     "model": {
-      "$ref": "#/$defs/scanModel"
+      "$ref": "#/$defs/scanModel",
+      "description": "The wall's active model when the job started. Required unless mode is 'create'; absent in a create job."
     },
     "photos": {
       "type": [
@@ -58,6 +69,28 @@
     "options": {
       "$ref": "#/$defs/scanOptions"
     }
+  },
+  "if": {
+    "required": [
+      "mode"
+    ],
+    "properties": {
+      "mode": {
+        "const": "create"
+      }
+    }
+  },
+  "then": {
+    "not": {
+      "required": [
+        "model"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "model"
+    ]
   },
   "$defs": {
     "scanModel": {

@@ -34,6 +34,65 @@ class ResultFile(BaseModel):
     sha256: Annotated[str, Field(pattern='^[0-9a-f]{64}$')]
 
 
+class SizeVsModel(BaseModel):
+    """
+    The scan's measured size against the stored model, reported and never refused. Absent for a create job.
+    """
+
+    model_config = ConfigDict(
+        extra='allow',
+        populate_by_name=True,
+    )
+    scale: Annotated[float, Field(gt=0.0)]
+    """
+    The size the placement fitted the stored model to, as a factor (0.99516 means the scan is 0.484 % smaller).
+    """
+    width_mm: Annotated[
+        list[float] | None, Field(alias='widthMm', max_length=2, min_length=2)
+    ] = None
+    """
+    [stored, scan]: the main wall's width in millimetres.
+    """
+    height_mm: Annotated[
+        list[float] | None, Field(alias='heightMm', max_length=2, min_length=2)
+    ] = None
+    """
+    [stored, scan]: the main wall's height in millimetres.
+    """
+
+
+class ResultPlacement(BaseModel):
+    """
+    How the scan was placed and how good the placement is. Absent: the runner did not say (older runners); the server then applies no accuracy-based limits.
+    """
+
+    model_config = ConfigDict(
+        extra='allow',
+        populate_by_name=True,
+    )
+    method: Literal['holds', 'scan']
+    """
+    'holds': an update placed by the holds found again. 'scan': a create job; the model comes from the scan itself.
+    """
+    accuracy_mm: Annotated[float | None, Field(alias='accuracyMm', ge=0.0)] = None
+    """
+    The one accuracy figure A in millimetres, rounded to 0.5. Absent for a create job (a reference scan has no placement to measure).
+    """
+    grade: Literal['good', 'fair', 'poor', 'reference']
+    """
+    good: A <= 15 mm; fair: 15 < A <= 20 mm; poor: A > 20 mm or a soft warning applies; reference: a create job's first scan.
+    """
+    warnings: list[str] | None = None
+    """
+    Short codes of what lowered the grade, for example 'size-unpinned'. Open list: readers keep unknown codes.
+    """
+    tips: list[str] | None = None
+    """
+    Short codes of advice for a better scan next time, for example 'film-wall-ends'. Open list: readers keep unknown codes.
+    """
+    size_vs_model: Annotated[SizeVsModel | None, Field(alias='sizeVsModel')] = None
+
+
 class ScanResult(BaseModel):
     """
     result.json, the first entry of a 'process-scan' result zip (runner protocol 1.3; layouts/scan-result lists the other entries). Every entry other than result.json, folders and the optional job.json / model.json copies is listed once in files, with its size and SHA-256; the upload is taken when it is a zip with result.json; the full check runs at import, and a listing, size or hash that does not match, or ids or a model that are not the job's, fail the job with the reason.
@@ -54,3 +113,4 @@ class ScanResult(BaseModel):
     What made the result, for example 'scan-process 0.1.0 (abc1234)'.
     """
     files: list[ResultFile]
+    placement: ResultPlacement | None = None
