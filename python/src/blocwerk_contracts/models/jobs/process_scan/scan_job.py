@@ -56,11 +56,53 @@ class ScanOptions(BaseModel):
     """
     Place the model in the scan by its marker sheets. Absent: true.
     """
+    placement: Literal['markers', 'holds', 'auto'] | None = None
+    """
+    How to place the scan. The server sends 'auto': markers when wallMarkers is on and the model has marker sheets, else the holds. Absent: markers.
+    """
+    wall_markers: Annotated[bool | None, Field(alias='wallMarkers')] = None
+    """
+    The wall's printed-markers setting. Absent: true.
+    """
+
+
+class ScanHold(BaseModel):
+    model_config = ConfigDict(
+        extra='allow',
+        populate_by_name=True,
+    )
+    id: UUID
+    facet: Annotated[str, Field(min_length=1)]
+    """
+    The model's facet the hold sits on.
+    """
+    a_mm: Annotated[float, Field(alias='aMm')]
+    """
+    The hold's centre along the facet's first axis, in facet millimetres.
+    """
+    b_mm: Annotated[float, Field(alias='bMm')]
+    """
+    The hold's centre along the facet's second axis, in facet millimetres.
+    """
+    width_mm: Annotated[float | None, Field(alias='widthMm')] = None
+    height_mm: Annotated[float | None, Field(alias='heightMm')] = None
+
+
+class ScanHolds(BaseModel):
+    model_config = ConfigDict(
+        extra='allow',
+        populate_by_name=True,
+    )
+    generation: int
+    """
+    The wall's current generation.
+    """
+    items: list[ScanHold]
 
 
 class ScanJob(BaseModel):
     """
-    job.json of a 'process-scan' bundle (runner protocol 1.3). The bundle also holds model.json, the wall's active 3D model as stored (UTF-8, no byte order mark), whose SHA-256 is model.sha256. Readers ignore fields not listed here.
+    job.json of a 'process-scan' bundle (runner protocol 1.3). An update job (no mode) also names model, the wall's active 3D model as stored; the bundle then holds model.json (UTF-8, no byte order mark), whose SHA-256 is model.sha256. A create job (mode 'create') is for a wall that has no 3D model yet: it carries no model, the bundle holds job.json only, and the runner proposes the wall's first model from the scan. Readers ignore fields not listed here.
     """
 
     model_config = ConfigDict(
@@ -74,7 +116,14 @@ class ScanJob(BaseModel):
     The scan package's scanId. Ids compare as uuids: upper and lower case are the same.
     """
     wall_id: Annotated[UUID, Field(alias='wallId')]
-    model: ScanModel
+    mode: Literal['create'] | None = None
+    """
+    What the job does. Absent: place the stored model in the scan and update the wall (model is required). 'create': the wall has no model; the runner builds the first one from the scan (model is absent).
+    """
+    model: ScanModel | None = None
+    """
+    The wall's active model when the job started. Required unless mode is 'create'; absent in a create job.
+    """
     photos: list[ScanPhoto] | None = None
     """
     The package's panel photos chosen for the update; may be empty. Names are unique (compared without case), and so are panels.
@@ -85,3 +134,7 @@ class ScanJob(BaseModel):
     """
     requested_at: Annotated[AwareDatetime | None, Field(alias='requestedAt')] = None
     options: ScanOptions | None = None
+    holds: ScanHolds | None = None
+    """
+    The wall's holds with a position on its model, to place the scan by; read only. Update jobs only: a create job has no model to place them by. Absent in jobs written before they were sent.
+    """

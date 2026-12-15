@@ -16,14 +16,14 @@ namespace Blocwerk.Contracts.Compute.Jobs.ProcessScan
     #pragma warning disable // Disable all warnings
 
     /// <summary>
-    /// As in job.json.
+    /// As in job.json. id is the job's model id in an update; a create job's model is new and has no id yet, so only sha256 is given.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.6.1.0 (Newtonsoft.Json v13.0.0.0)")]
     public partial record ResultModel
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
-        public System.Guid Id { get; init; } = default!;
+        public System.Guid? Id { get; init; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("sha256")]
         public string Sha256 { get; init; } = default!;
@@ -67,6 +67,93 @@ namespace Blocwerk.Contracts.Compute.Jobs.ProcessScan
     }
 
     /// <summary>
+    /// How the scan was placed and how good the placement is. Absent: the runner did not say (older runners); the server then applies no accuracy-based limits.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.6.1.0 (Newtonsoft.Json v13.0.0.0)")]
+    public partial record ResultPlacement
+    {
+
+        /// <summary>
+        /// 'holds': an update placed by the holds found again. 'markers': an update placed by the marker sheets. 'scan': a create job; the model comes from the scan itself.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("method")]
+        public string Method { get; init; } = default!;
+
+        /// <summary>
+        /// The one accuracy figure A in millimetres, rounded to 0.5. Absent for a create job (a reference scan has no placement to measure).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("accuracyMm")]
+        public double? AccuracyMm { get; init; } = default!;
+
+        /// <summary>
+        /// good: A &lt;= 15 mm; fair: 15 &lt; A &lt;= 20 mm; poor: A &gt; 20 mm or a soft warning applies; reference: a create job's first scan.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("grade")]
+        public string Grade { get; init; } = default!;
+
+        /// <summary>
+        /// Short codes of what lowered the grade, for example 'size-unpinned'. Open list: readers keep unknown codes.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("warnings")]
+        public System.Collections.Generic.ICollection<string>? Warnings { get; init; } = default!;
+
+        /// <summary>
+        /// Short codes of advice for a better scan next time, for example 'film-wall-ends'. Open list: readers keep unknown codes.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("tips")]
+        public System.Collections.Generic.ICollection<string>? Tips { get; init; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("sizeVsModel")]
+        public SizeVsModel? SizeVsModel { get; init; } = default!;
+
+        private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
+
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
+        {
+            get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
+            set { _additionalProperties = value; }
+        }
+
+    }
+
+    /// <summary>
+    /// The scan's measured size against the stored model, reported and never refused. Absent for a create job.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.6.1.0 (Newtonsoft.Json v13.0.0.0)")]
+    public partial record SizeVsModel
+    {
+
+        /// <summary>
+        /// The size the placement fitted the stored model to, as a factor (0.99516 means the scan is 0.484 % smaller).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("scale")]
+        public double Scale { get; init; } = default!;
+
+        /// <summary>
+        /// [stored, scan]: the main wall's width in millimetres.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("widthMm")]
+        public System.Collections.Generic.ICollection<double>? WidthMm { get; init; } = default!;
+
+        /// <summary>
+        /// [stored, scan]: the main wall's height in millimetres.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("heightMm")]
+        public System.Collections.Generic.ICollection<double>? HeightMm { get; init; } = default!;
+
+        private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
+
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
+        {
+            get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
+            set { _additionalProperties = value; }
+        }
+
+    }
+
+    /// <summary>
     /// result.json, the first entry of a 'process-scan' result zip (runner protocol 1.3; layouts/scan-result lists the other entries). Every entry other than result.json, folders and the optional job.json / model.json copies is listed once in files, with its size and SHA-256; the upload is taken when it is a zip with result.json; the full check runs at import, and a listing, size or hash that does not match, or ids or a model that are not the job's, fail the job with the reason.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.6.1.0 (Newtonsoft.Json v13.0.0.0)")]
@@ -93,6 +180,9 @@ namespace Blocwerk.Contracts.Compute.Jobs.ProcessScan
 
         [System.Text.Json.Serialization.JsonPropertyName("files")]
         public System.Collections.Generic.ICollection<ResultFile> Files { get; init; } = new System.Collections.ObjectModel.Collection<ResultFile>();
+
+        [System.Text.Json.Serialization.JsonPropertyName("placement")]
+        public ResultPlacement? Placement { get; init; } = default!;
 
         private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 

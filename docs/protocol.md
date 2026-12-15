@@ -191,6 +191,15 @@ positions, the model does not fit, a photo cannot be placed), `retryable: true` 
 when the runner gave up reaching the server, `shutdown` when the runner stops (the job goes on from its last
 finished stage on the next claim). A run takes hours: the server gives this kind its own run budget.
 
+**Create jobs (additive).** A wall that has no 3D model yet can be created from its first scan. Its `job.json` has
+`"mode": "create"` and no `model` (and the server sends no `holds`); the bundle is `job.json` alone. The runner builds
+the wall's first model from the scan and returns it as `result.json`'s `model`. The result may carry a `placement`
+block (`method`, `accuracyMm`, `grade`, `warnings`, `tips`, `sizeVsModel`) that says how good the placement is; for a
+create job it is `"method": "scan"`, `"grade": "reference"`, with no accuracy figure. A job without `mode` is an update
+as before. Old runners and servers keep working unchanged: they never see `mode`, and a server that ignores
+`placement` loses nothing. A runner that does not know create jobs would fail one for the missing model, so the server
+sends them only to runners known to handle them.
+
 Which runners may take it: the wall's own runner (assigned to the wall by one of its admins) first; an installation runner (owned by a site admin and shared with other walls by a site admin) only as the fallback, decided at each claim, while no own runner of that wall that processes scans is online, not paused and idle; a runner shared by anyone else, or another user's private runner, never, whatever a wall approved (a scan shows the inside of a home or gym).
 
 ### 1.5 Instance runner

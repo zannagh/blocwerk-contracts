@@ -39,13 +39,15 @@
       "items": {
         "$ref": "#/$defs/resultFile"
       }
+    },
+    "placement": {
+      "$ref": "#/$defs/resultPlacement"
     }
   },
   "$defs": {
     "resultModel": {
       "type": "object",
       "required": [
-        "id",
         "sha256"
       ],
       "properties": {
@@ -59,7 +61,7 @@
         }
       },
       "additionalProperties": true,
-      "description": "As in job.json."
+      "description": "As in job.json. id is the job's model id in an update; a create job's model is new and has no id yet, so only sha256 is given."
     },
     "resultFile": {
       "type": "object",
@@ -84,7 +86,150 @@
         }
       },
       "additionalProperties": true
+    },
+    "resultPlacement": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "How the scan was placed and how good the placement is. Absent: the runner did not say (older runners); the server then applies no accuracy-based limits.",
+      "required": [
+        "method",
+        "grade"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "holds",
+            "markers",
+            "scan"
+          ],
+          "description": "'holds': an update placed by the holds found again. 'markers': an update placed by the marker sheets. 'scan': a create job; the model comes from the scan itself."
+        },
+        "accuracyMm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The one accuracy figure A in millimetres, rounded to 0.5. Absent for a create job (a reference scan has no placement to measure)."
+        },
+        "grade": {
+          "type": "string",
+          "enum": [
+            "good",
+            "fair",
+            "poor",
+            "reference"
+          ],
+          "description": "good: A <= 15 mm; fair: 15 < A <= 20 mm; poor: A > 20 mm or a soft warning applies; reference: a create job's first scan."
+        },
+        "warnings": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Short codes of what lowered the grade, for example 'size-unpinned'. Open list: readers keep unknown codes."
+        },
+        "tips": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Short codes of advice for a better scan next time, for example 'film-wall-ends'. Open list: readers keep unknown codes."
+        },
+        "sizeVsModel": {
+          "$ref": "#/$defs/sizeVsModel"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sizeVsModel": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The scan's measured size against the stored model, reported and never refused. Absent for a create job.",
+      "required": [
+        "scale"
+      ],
+      "properties": {
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The size the placement fitted the stored model to, as a factor (0.99516 means the scan is 0.484 % smaller)."
+        },
+        "widthMm": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[stored, scan]: the main wall's width in millimetres."
+        },
+        "heightMm": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[stored, scan]: the main wall's height in millimetres."
+        }
+      },
+      "additionalProperties": true
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "if": {
+    "required": [
+      "placement"
+    ],
+    "properties": {
+      "placement": {
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "properties": {
+          "method": {
+            "const": "scan"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "model": {
+        "required": [
+          "sha256"
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "model": {
+        "required": [
+          "id",
+          "sha256"
+        ]
+      }
+    }
+  }
 }

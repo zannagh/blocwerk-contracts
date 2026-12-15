@@ -10,14 +10,14 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class ResultModel(BaseModel):
     """
-    As in job.json.
+    As in job.json. id is the job's model id in an update; a create job's model is new and has no id yet, so only sha256 is given.
     """
 
     model_config = ConfigDict(
         extra='allow',
         populate_by_name=True,
     )
-    id: UUID
+    id: UUID | None = None
     sha256: Annotated[str, Field(pattern='^[0-9a-f]{64}$')]
 
 
@@ -32,6 +32,65 @@ class ResultFile(BaseModel):
     """
     bytes: Annotated[int, Field(ge=0)]
     sha256: Annotated[str, Field(pattern='^[0-9a-f]{64}$')]
+
+
+class SizeVsModel(BaseModel):
+    """
+    The scan's measured size against the stored model, reported and never refused. Absent for a create job.
+    """
+
+    model_config = ConfigDict(
+        extra='allow',
+        populate_by_name=True,
+    )
+    scale: Annotated[float, Field(gt=0.0)]
+    """
+    The size the placement fitted the stored model to, as a factor (0.99516 means the scan is 0.484 % smaller).
+    """
+    width_mm: Annotated[
+        list[float] | None, Field(alias='widthMm', max_length=2, min_length=2)
+    ] = None
+    """
+    [stored, scan]: the main wall's width in millimetres.
+    """
+    height_mm: Annotated[
+        list[float] | None, Field(alias='heightMm', max_length=2, min_length=2)
+    ] = None
+    """
+    [stored, scan]: the main wall's height in millimetres.
+    """
+
+
+class ResultPlacement(BaseModel):
+    """
+    How the scan was placed and how good the placement is. Absent: the runner did not say (older runners); the server then applies no accuracy-based limits.
+    """
+
+    model_config = ConfigDict(
+        extra='allow',
+        populate_by_name=True,
+    )
+    method: Literal['holds', 'markers', 'scan']
+    """
+    'holds': an update placed by the holds found again. 'markers': an update placed by the marker sheets. 'scan': a create job; the model comes from the scan itself.
+    """
+    accuracy_mm: Annotated[float | None, Field(alias='accuracyMm', ge=0.0)] = None
+    """
+    The one accuracy figure A in millimetres, rounded to 0.5. Absent for a create job (a reference scan has no placement to measure).
+    """
+    grade: Literal['good', 'fair', 'poor', 'reference']
+    """
+    good: A <= 15 mm; fair: 15 < A <= 20 mm; poor: A > 20 mm or a soft warning applies; reference: a create job's first scan.
+    """
+    warnings: list[str] | None = None
+    """
+    Short codes of what lowered the grade, for example 'size-unpinned'. Open list: readers keep unknown codes.
+    """
+    tips: list[str] | None = None
+    """
+    Short codes of advice for a better scan next time, for example 'film-wall-ends'. Open list: readers keep unknown codes.
+    """
+    size_vs_model: Annotated[SizeVsModel | None, Field(alias='sizeVsModel')] = None
 
 
 class ScanResult(BaseModel):
@@ -54,3 +113,4 @@ class ScanResult(BaseModel):
     What made the result, for example 'scan-process 0.1.0 (abc1234)'.
     """
     files: list[ResultFile]
+    placement: ResultPlacement | None = None
