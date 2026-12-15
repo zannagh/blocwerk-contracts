@@ -25,6 +25,29 @@
   "requestedBy": "e7b13f5c-8a2d-4e96-9c41-5b7f0a3d2c05",
   "requestedAt": "2026-12-05T14:03:00+00:00",
   "options": {
+    "placement": "auto",
+    "wallMarkers": true,
     "placeByMarkers": true
+  },
+  "holds": {
+    "generation": 8,
+    "items": [
+      {
+        "id": "5d0e8a31-6c47-4f29-b1a8-3e7c9d2f4b10",
+        "facet": "0",
+        "aMm": 1200.5,
+        "bMm": 800,
+        "widthMm": 60,
+        "heightMm": 45
+      },
+      {
+        "id": "5d0e8a31-6c47-4f29-b1a8-3e7c9d2f4b11",
+        "facet": "1",
+        "aMm": 310,
+        "bMm": 1950.25,
+        "widthMm": null,
+        "heightMm": null
+      }
+    ]
   }
 }

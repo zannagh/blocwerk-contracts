@@ -48,7 +48,6 @@
     "resultModel": {
       "type": "object",
       "required": [
-        "id",
         "sha256"
       ],
       "properties": {
@@ -62,7 +61,7 @@
         }
       },
       "additionalProperties": true,
-      "description": "As in job.json."
+      "description": "As in job.json. id is the job's model id in an update; a create job's model is new and has no id yet, so only sha256 is given."
     },
     "resultFile": {
       "type": "object",
@@ -103,9 +102,10 @@
           "type": "string",
           "enum": [
             "holds",
+            "markers",
             "scan"
           ],
-          "description": "'holds': an update placed by the holds found again. 'scan': a create job; the model comes from the scan itself."
+          "description": "'holds': an update placed by the holds found again. 'markers': an update placed by the marker sheets. 'scan': a create job; the model comes from the scan itself."
         },
         "accuracyMm": {
           "type": [
@@ -194,5 +194,42 @@
       "additionalProperties": true
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "if": {
+    "required": [
+      "placement"
+    ],
+    "properties": {
+      "placement": {
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "properties": {
+          "method": {
+            "const": "scan"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "model": {
+        "required": [
+          "sha256"
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "model": {
+        "required": [
+          "id",
+          "sha256"
+        ]
+      }
+    }
+  }
 }

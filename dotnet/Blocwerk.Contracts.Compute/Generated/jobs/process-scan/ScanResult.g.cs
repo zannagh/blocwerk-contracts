@@ -16,14 +16,14 @@ namespace Blocwerk.Contracts.Compute.Jobs.ProcessScan
     #pragma warning disable // Disable all warnings
 
     /// <summary>
-    /// As in job.json.
+    /// As in job.json. id is the job's model id in an update; a create job's model is new and has no id yet, so only sha256 is given.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "11.6.1.0 (Newtonsoft.Json v13.0.0.0)")]
     public partial record ResultModel
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
-        public System.Guid Id { get; init; } = default!;
+        public System.Guid? Id { get; init; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("sha256")]
         public string Sha256 { get; init; } = default!;
@@ -74,7 +74,7 @@ namespace Blocwerk.Contracts.Compute.Jobs.ProcessScan
     {
 
         /// <summary>
-        /// 'holds': an update placed by the holds found again. 'scan': a create job; the model comes from the scan itself.
+        /// 'holds': an update placed by the holds found again. 'markers': an update placed by the marker sheets. 'scan': a create job; the model comes from the scan itself.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("method")]
         public string Method { get; init; } = default!;

@@ -68,6 +68,10 @@
     },
     "options": {
       "$ref": "#/$defs/scanOptions"
+    },
+    "holds": {
+      "$ref": "#/$defs/scanHolds",
+      "description": "The wall's holds with a position on its model, to place the scan by; read only. Update jobs only: a create job has no model to place them by. Absent in jobs written before they were sent."
     }
   },
   "if": {
@@ -82,8 +86,17 @@
   },
   "then": {
     "not": {
-      "required": [
-        "model"
+      "anyOf": [
+        {
+          "required": [
+            "model"
+          ]
+        },
+        {
+          "required": [
+            "holds"
+          ]
+        }
       ]
     }
   },
@@ -161,6 +174,90 @@
             "null"
           ],
           "description": "Place the model in the scan by its marker sheets. Absent: true."
+        },
+        "placement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "markers",
+            "holds",
+            "auto",
+            null
+          ],
+          "description": "How to place the scan. The server sends 'auto': markers when wallMarkers is on and the model has marker sheets, else the holds. Absent: markers."
+        },
+        "wallMarkers": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "The wall's printed-markers setting. Absent: true."
+        }
+      },
+      "additionalProperties": true
+    },
+    "scanHolds": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "generation",
+        "items"
+      ],
+      "properties": {
+        "generation": {
+          "type": "integer",
+          "description": "The wall's current generation."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scanHold"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "scanHold": {
+      "type": "object",
+      "required": [
+        "id",
+        "facet",
+        "aMm",
+        "bMm"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "facet": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The model's facet the hold sits on."
+        },
+        "aMm": {
+          "type": "number",
+          "description": "The hold's centre along the facet's first axis, in facet millimetres."
+        },
+        "bMm": {
+          "type": "number",
+          "description": "The hold's centre along the facet's second axis, in facet millimetres."
+        },
+        "widthMm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "heightMm": {
+          "type": [
+            "number",
+            "null"
+          ]
         }
       },
       "additionalProperties": true

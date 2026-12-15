@@ -56,6 +56,48 @@ class ScanOptions(BaseModel):
     """
     Place the model in the scan by its marker sheets. Absent: true.
     """
+    placement: Literal['markers', 'holds', 'auto'] | None = None
+    """
+    How to place the scan. The server sends 'auto': markers when wallMarkers is on and the model has marker sheets, else the holds. Absent: markers.
+    """
+    wall_markers: Annotated[bool | None, Field(alias='wallMarkers')] = None
+    """
+    The wall's printed-markers setting. Absent: true.
+    """
+
+
+class ScanHold(BaseModel):
+    model_config = ConfigDict(
+        extra='allow',
+        populate_by_name=True,
+    )
+    id: UUID
+    facet: Annotated[str, Field(min_length=1)]
+    """
+    The model's facet the hold sits on.
+    """
+    a_mm: Annotated[float, Field(alias='aMm')]
+    """
+    The hold's centre along the facet's first axis, in facet millimetres.
+    """
+    b_mm: Annotated[float, Field(alias='bMm')]
+    """
+    The hold's centre along the facet's second axis, in facet millimetres.
+    """
+    width_mm: Annotated[float | None, Field(alias='widthMm')] = None
+    height_mm: Annotated[float | None, Field(alias='heightMm')] = None
+
+
+class ScanHolds(BaseModel):
+    model_config = ConfigDict(
+        extra='allow',
+        populate_by_name=True,
+    )
+    generation: int
+    """
+    The wall's current generation.
+    """
+    items: list[ScanHold]
 
 
 class ScanJob(BaseModel):
@@ -92,3 +134,7 @@ class ScanJob(BaseModel):
     """
     requested_at: Annotated[AwareDatetime | None, Field(alias='requestedAt')] = None
     options: ScanOptions | None = None
+    holds: ScanHolds | None = None
+    """
+    The wall's holds with a position on its model, to place the scan by; read only. Update jobs only: a create job has no model to place them by. Absent in jobs written before they were sent.
+    """

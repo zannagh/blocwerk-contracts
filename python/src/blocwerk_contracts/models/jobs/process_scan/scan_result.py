@@ -10,14 +10,14 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class ResultModel(BaseModel):
     """
-    As in job.json.
+    As in job.json. id is the job's model id in an update; a create job's model is new and has no id yet, so only sha256 is given.
     """
 
     model_config = ConfigDict(
         extra='allow',
         populate_by_name=True,
     )
-    id: UUID
+    id: UUID | None = None
     sha256: Annotated[str, Field(pattern='^[0-9a-f]{64}$')]
 
 
@@ -70,9 +70,9 @@ class ResultPlacement(BaseModel):
         extra='allow',
         populate_by_name=True,
     )
-    method: Literal['holds', 'scan']
+    method: Literal['holds', 'markers', 'scan']
     """
-    'holds': an update placed by the holds found again. 'scan': a create job; the model comes from the scan itself.
+    'holds': an update placed by the holds found again. 'markers': an update placed by the marker sheets. 'scan': a create job; the model comes from the scan itself.
     """
     accuracy_mm: Annotated[float | None, Field(alias='accuracyMm', ge=0.0)] = None
     """
