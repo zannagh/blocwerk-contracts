@@ -141,5 +141,7 @@ namespace Blocwerk.Contracts.Compute.Runner
         public const string TextureMatch = "texture-match";
 
         public const string ProcessScan = "process-scan";
+
+        public const string ProcessScanCreate = "process-scan-create";
     }
 }

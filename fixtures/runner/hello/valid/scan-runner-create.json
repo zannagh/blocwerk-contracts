@@ -1,0 +1,9 @@
+{
+  "runnerVersion": "scan-runner 0.2.0",
+  "platform": "Linux x86_64",
+  "capabilities": [
+    "process-scan",
+    "process-scan-create"
+  ],
+  "paused": false
+}
