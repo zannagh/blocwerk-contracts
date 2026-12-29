@@ -14,6 +14,7 @@ the app depend on a pinned version of it, so they can be released independently.
 | [`docs/code-vs-docs.md`](docs/code-vs-docs.md) | where blocwerk's code and its older docs disagree (follow-ups) |
 | [`openapi/runner-api.yaml`](openapi/runner-api.yaml) | `/api/runners/*` (runner protocol 1.2), OpenAPI 3.1 |
 | [`openapi/compute-job-api.yaml`](openapi/compute-job-api.yaml) | the workers' `/health`, `/v1/info`, `/v1/jobs` (`blocwerk-compute/1`) |
+| [`openapi/app-api/`](openapi/app-api) | the app API (API-key clients), one snapshot per contract version |
 | [`schemas/`](schemas) | JSON Schema 2020-12: `runner/`, `jobs/<kind>/`, `envelope/`, `worker/`, and zip `layouts/` |
 | [`fixtures/`](fixtures) | `valid/` and `invalid/` examples per schema; provenance in [`fixtures/SOURCES.md`](fixtures/SOURCES.md) |
 | `dotnet/` | NuGet package `Blocwerk.Contracts.Compute` (generated records + `ContractJson.Options`) |

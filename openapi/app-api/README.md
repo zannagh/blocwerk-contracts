@@ -1,0 +1,28 @@
+# App API contract
+
+One snapshot per version of the API that API-key clients call (the companion app's device key, personal keys, wall
+keys): `app-api-<version>.json`. The server's own description is the source (blocwerk `docs/openapi/blocwerk-v1.json`,
+written by `build/update-openapi.sh`); a snapshot is a copy of it, never edited by hand.
+
+| version | taken from | what changed |
+|---|---|---|
+| 1.0.0 | blocwerk `v1.27.1` | first snapshot. Its `info.version` is set to `1.0.0`: that release still wrote `v1`. Known defect of that release: `SplatQuality` has the default `1`; the wire value is `High` |
+
+**Snapshots are kept**, and a released one never changes (the tests pin its sha256). One may go only after no server
+serves it.
+
+**Planned, not implemented:** a check in blocwerk's CI that compares the server's current description with every
+snapshot from the oldest version the server still serves to the newest, and fails the pull request on a breaking
+change. It can only see what the description says: a response field is covered only where the response is typed, and
+most responses are not yet.
+
+The version rules are in [`docs/versioning.md`](../../docs/versioning.md#the-app-api).
+
+## Adding a snapshot
+
+1. A server change that alters the description raises the server's contract version (planned: blocwerk up to 1.27.1
+   writes `v1`).
+2. After the merge, copy `docs/openapi/blocwerk-v1.json` here as `app-api-<version>.json`, the version being its
+   `info.version`; add its table row and its sha256 in `tests/test_app_api.py`.
+3. `make test-python` checks the file name against `info.version`, and that no operation (method and path)
+   disappeared within a major version. Parameters, fields and response codes are not checked here.

@@ -6,6 +6,7 @@
 |---|---|---|
 | this repository (schemas, OpenAPI, generated packages) | semver tag `vX.Y.Z` | the NuGet / wheel version consumers pin |
 | runner protocol | `MAJOR.MINOR` (today **1.3**) | **not on the wire yet**: negotiated through `capabilities` and response fields (below) |
+| app API (API-key clients: the companion app, personal and wall keys) | `MAJOR.MINOR.PATCH` of its own (first snapshot **1.0.0**), one snapshot each in `openapi/app-api/` | the server's description, `info.version` (still `v1` up to blocwerk 1.27.1; [below](#the-app-api)) |
 | compute job API | `blocwerk-compute/N` (today 1) | `GET /health` → `protocol` |
 | each job document | `"version": N` inside the document | `train.json`, `textures-job.json`, `holds-job.json`, `register-job.json`, holds / panels results, `parts.json` (all 1 today, as are the recognition request and result documents; `prepared.json` is 2 and server-internal) |
 
@@ -41,6 +42,38 @@ The runner protocol history:
    by hash (`GET /api/runners/models/{sha256}`). The server offers `detect-holds` to runners that only advertise that
    and `detect-holds@2` to those that advertise it; the 1.0 schemas, fixtures and capture jobs stay until the last 1.0
    runner is gone.
+
+## The app API
+
+The app and the server ship separately, and an app can talk to instances other than the one it was built for. The
+API's version is independent of the server's release number and of this repository's tag.
+
+**Exists today:** the snapshots in [`openapi/app-api/`](../openapi/app-api) and the tests on them. **Planned, not
+implemented:** everything the server, its CI and the app do with these versions, described below.
+
+### Version numbers
+
+- **Major:** a removed route or method; a new required parameter or body field; a removed or retyped response field;
+  a response field that was required and becomes optional; a removed or changed response status code or content type;
+  a narrowed set of accepted request values; any other change in the sense of rule 2.
+- **Minor:** a new route, a new optional parameter or request field, a new response field, a new value in a response
+  enum. A new value is sent only to clients whose contract version includes it (planned).
+- **Patch:** only the description changed, not the API.
+
+### Support (planned)
+
+- **Supported means "works against that server"**, nothing more. There is no minimum app version as a policy. A client
+  is built against one contract version; a server implements one and serves it and every older one it still keeps
+  compatible.
+- **The server will keep old versions as long as its CI check allows:** that check will compare the current
+  description with every snapshot from the oldest version served to the newest. It only sees what the description
+  says: response fields are covered only where a response is typed, which most are not yet.
+- **The server will state its current and its oldest served version** in a response header on every answer and in
+  `/api/v1/info`, and both sides check the overlap.
+- **A client older than the oldest version served** will be told to update. **A server older than the client** is for
+  the client to notice and to say so.
+- A breaking change will roll out like the runner protocol's: add the new shape next to the old one, move the clients,
+  then drop the old one.
 
 ## Capability negotiation (today)
 
