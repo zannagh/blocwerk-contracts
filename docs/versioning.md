@@ -48,9 +48,8 @@ The runner protocol history:
 The app and the server ship separately, and an app can talk to instances other than the one it was built for. The
 API's version is independent of the server's release number and of this repository's tag.
 
-**Exists today:** the snapshots in [`openapi/app-api/`](../openapi/app-api), the tests on them, and the contract version
-in the description on blocwerk's main branch. **Planned, not implemented:** what the server, its CI and the app do with
-these versions, described below.
+The snapshots are in [`openapi/app-api/`](../openapi/app-api), with tests on them. The server's side and its CI
+check are on blocwerk's main branch and not released yet.
 
 ### Version numbers
 
@@ -61,19 +60,20 @@ these versions, described below.
   enum. A new value is sent only to clients whose contract version includes it (planned).
 - **Patch:** only the description changed, not the API.
 
-### Support (planned)
+### Support
 
 - **Supported means "works against that server"**, nothing more. There is no minimum app version as a policy. A client
   is built against one contract version; a server implements one and serves it and every older one it still keeps
   compatible.
-- **The server will keep old versions as long as its CI check allows:** that check will compare the current
-  description with every snapshot from the oldest version served to the newest. It only sees what the description
-  says: response fields are covered only where a response is typed, which most are not yet.
-- **The server will state its current and its oldest served version** in a response header on every answer and in
-  `/api/v1/info`, and both sides check the overlap.
-- **A client older than the oldest version served** will be told to update. **A server older than the client** is for
-  the client to notice and to say so.
-- A breaking change will roll out like the runner protocol's: add the new shape next to the old one, move the clients,
+- **The server keeps old versions as long as its CI check allows:** the check compares the current description with
+  every snapshot from the oldest version served up. It only sees what the description says: response fields are
+  covered only where a response is typed, which most are not yet.
+- **The server states its current and its oldest served version** in `X-Blocwerk-Contract` and
+  `X-Blocwerk-Contract-Oldest` on every answer and in `GET /api/v1/info`.
+- **A client names the version it was built against** in `X-Blocwerk-Client: <platform>/<app version> (contract
+  <version>)`. One older than the oldest version served is answered `426` with the code `client-update-required`. **A
+  server older than the client** is for the client to notice and to say so.
+- A breaking change rolls out like the runner protocol's: add the new shape next to the old one, move the clients,
   then drop the old one.
 
 ## Capability negotiation (today)

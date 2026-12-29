@@ -21,6 +21,7 @@ FOLDER = OPENAPI / "app-api"
 RELEASED = {
     "app-api-1.0.0.json": "38d4083c13c6c372506c0ba842a2e6417c3c7c24be2d6d8b645ddf60781011a2",
     "app-api-1.1.0.json": "f30f5b2bd37651566e2ca41c73a18f4947b71fe67dbebb17d80b8064e657bb0c",
+    "app-api-1.2.0.json": "d1acf5912a8ac8997ff7763c2a1d8de4a1270846bc4a05ff6ef6e165602a6ee9",
 }
 SNAPSHOTS = sorted((p for p in FOLDER.glob("*") if p.name != "README.md"), key=version_of)
 
