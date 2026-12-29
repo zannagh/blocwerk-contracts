@@ -6,7 +6,7 @@
 |---|---|---|
 | this repository (schemas, OpenAPI, generated packages) | semver tag `vX.Y.Z` | the NuGet / wheel version consumers pin |
 | runner protocol | `MAJOR.MINOR` (today **1.3**) | **not on the wire yet**: negotiated through `capabilities` and response fields (below) |
-| app API (API-key clients: the companion app, personal and wall keys) | `MAJOR.MINOR.PATCH` of its own (first snapshot **1.0.0**), one snapshot each in `openapi/app-api/` | the server's description, `info.version` (still `v1` up to blocwerk 1.27.1; [below](#the-app-api)) |
+| app API (API-key clients: the companion app, personal and wall keys) | `MAJOR.MINOR.PATCH` of its own (first snapshot **1.0.0**), one snapshot each in `openapi/app-api/` | the server's description, `info.version` (releases up to blocwerk 1.27.1 wrote `v1`; [below](#the-app-api)) |
 | compute job API | `blocwerk-compute/N` (today 1) | `GET /health` → `protocol` |
 | each job document | `"version": N` inside the document | `train.json`, `textures-job.json`, `holds-job.json`, `register-job.json`, holds / panels results, `parts.json` (all 1 today, as are the recognition request and result documents; `prepared.json` is 2 and server-internal) |
 
@@ -48,8 +48,9 @@ The runner protocol history:
 The app and the server ship separately, and an app can talk to instances other than the one it was built for. The
 API's version is independent of the server's release number and of this repository's tag.
 
-**Exists today:** the snapshots in [`openapi/app-api/`](../openapi/app-api) and the tests on them. **Planned, not
-implemented:** everything the server, its CI and the app do with these versions, described below.
+**Exists today:** the snapshots in [`openapi/app-api/`](../openapi/app-api), the tests on them, and the contract version
+in the description on blocwerk's main branch. **Planned, not implemented:** what the server, its CI and the app do with
+these versions, described below.
 
 ### Version numbers
 
