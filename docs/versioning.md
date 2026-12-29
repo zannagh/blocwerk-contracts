@@ -71,7 +71,8 @@ check are on blocwerk's main branch and not released yet.
 - **The server states its current and its oldest served version** in `X-Blocwerk-Contract` and
   `X-Blocwerk-Contract-Oldest` on every answer and in `GET /api/v1/info`.
 - **A client names the version it was built against** in `X-Blocwerk-Client: <platform>/<app version> (contract
-  <version>)`. One older than the oldest version served is answered `426` with the code `client-update-required`. **A
+  <version>)`. On `/api`, one older than the oldest version served is answered `426` with the code `client-update-required`;
+  `/api/v1/info` is never refused, and neither is a client that sends no version. **A
   server older than the client** is for the client to notice and to say so.
 - A breaking change rolls out like the runner protocol's: add the new shape next to the old one, move the clients,
   then drop the old one.
