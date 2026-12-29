@@ -20,6 +20,7 @@ FOLDER = OPENAPI / "app-api"
 # A released snapshot never changes and is only removed on purpose: add each new one here.
 RELEASED = {
     "app-api-1.0.0.json": "38d4083c13c6c372506c0ba842a2e6417c3c7c24be2d6d8b645ddf60781011a2",
+    "app-api-1.1.0.json": "f30f5b2bd37651566e2ca41c73a18f4947b71fe67dbebb17d80b8064e657bb0c",
 }
 SNAPSHOTS = sorted((p for p in FOLDER.glob("*") if p.name != "README.md"), key=version_of)
 

@@ -7,6 +7,7 @@ written by `build/update-openapi.sh`); a snapshot is a copy of it, never edited 
 | version | taken from | what changed |
 |---|---|---|
 | 1.0.0 | blocwerk `v1.27.1` | first snapshot. Its `info.version` is set to `1.0.0`: that release still wrote `v1`. Known defect of that release: `SplatQuality` has the default `1`; the wire value is `High` |
+| 1.1.0 | blocwerk `b206d79` (not released yet) | the app's routes outside the API-key prefixes (device link, account-less gym and public-wall reads, media, cache summary), the public-wall list, operation ids, sign-in schemes; `SplatQuality` defaults to `High` |
 
 **Snapshots are kept**, and a released one never changes (the tests pin its sha256). One may go only after no server
 serves it.
@@ -20,8 +21,8 @@ The version rules are in [`docs/versioning.md`](../../docs/versioning.md#the-app
 
 ## Adding a snapshot
 
-1. A server change that alters the description raises the server's contract version (planned: blocwerk up to 1.27.1
-   writes `v1`).
+1. A server change that alters the description raises the server's contract version (blocwerk releases up to 1.27.1
+   wrote `v1`).
 2. After the merge, copy `docs/openapi/blocwerk-v1.json` here as `app-api-<version>.json`, the version being its
    `info.version`; add its table row and its sha256 in `tests/test_app_api.py`.
 3. `make test-python` checks the file name against `info.version`, and that no operation (method and path)
