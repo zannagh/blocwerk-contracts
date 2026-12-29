@@ -9,6 +9,7 @@ written by `build/update-openapi.sh`); a snapshot is a copy of it, never edited 
 | 1.0.0 | blocwerk `v1.27.1` | first snapshot. Its `info.version` is set to `1.0.0`: that release still wrote `v1`. Known defect of that release: `SplatQuality` has the default `1`; the wire value is `High` |
 | 1.1.0 | blocwerk `b206d79` (not released yet) | the app's routes outside the API-key prefixes (device link, account-less gym and public-wall reads, media, cache summary), the public-wall list, operation ids, sign-in schemes; `SplatQuality` defaults to `High` |
 | 1.2.0 | blocwerk `dc04a8b` (not released yet) | `GET /api/v1/info` with the contract versions the server implements and still serves; the document describes the client header, the version headers on every answer and the `426` for a client that is too old |
+| 1.3.0 | blocwerk `88b49c0` (not released yet) | wall-training labels: merge and split holds, each with a preview, and undo of such a change |
 
 **Snapshots are kept**, and a released one never changes (the tests pin its sha256). One may go only after no server
 serves it.
