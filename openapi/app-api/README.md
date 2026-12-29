@@ -8,14 +8,16 @@ written by `build/update-openapi.sh`); a snapshot is a copy of it, never edited 
 |---|---|---|
 | 1.0.0 | blocwerk `v1.27.1` | first snapshot. Its `info.version` is set to `1.0.0`: that release still wrote `v1`. Known defect of that release: `SplatQuality` has the default `1`; the wire value is `High` |
 | 1.1.0 | blocwerk `b206d79` (not released yet) | the app's routes outside the API-key prefixes (device link, account-less gym and public-wall reads, media, cache summary), the public-wall list, operation ids, sign-in schemes; `SplatQuality` defaults to `High` |
+| 1.2.0 | blocwerk `dc04a8b` (not released yet) | `GET /api/v1/info` with the contract versions the server implements and still serves; the document describes the client header, the version headers on every answer and the `426` for a client that is too old |
 
 **Snapshots are kept**, and a released one never changes (the tests pin its sha256). One may go only after no server
 serves it.
 
-**Planned, not implemented:** a check in blocwerk's CI that compares the server's current description with every
-snapshot from the oldest version the server still serves to the newest, and fails the pull request on a breaking
-change. It can only see what the description says: a response field is covered only where the response is typed, and
-most responses are not yet.
+**blocwerk's CI** compares the server's current description with every snapshot from the oldest version the server
+still serves up, and with the base branch's file, and fails the pull request on a breaking change
+(`build/check-api-contract.sh`; it reads this repository at the commit in `build/api-contract/contracts.ref`). It can
+only see what the description says: a response field is covered only where the response is typed, and most responses
+are not yet.
 
 The version rules are in [`docs/versioning.md`](../../docs/versioning.md#the-app-api).
 
