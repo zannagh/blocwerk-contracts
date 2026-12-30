@@ -25,6 +25,7 @@ RELEASED = {
     "app-api-1.3.0.json": "ca0c5654aee1234d4ec7c2295593d1eee051e6a460ef06450d9e83852f1a43cb",
     "app-api-1.6.0.json": "9b9a5682dcdf263e44f0c60a37ec80751cb5f690b0a25aaab643908c2d8750fe",
     "app-api-1.20.0.json": "43da04984ea0c437e81c1ff8e2ffa6c08e925c1ae6e430112b5061f4884dbb3f",
+    "app-api-1.21.0.json": "97a90131476c1c713610a9ab450c001fb5387244eefaf181b2bac693df525c67",
 }
 SNAPSHOTS = sorted((p for p in FOLDER.glob("*") if p.name != "README.md"), key=version_of)
 
