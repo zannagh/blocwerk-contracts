@@ -7,9 +7,14 @@ written by `build/update-openapi.sh`); a snapshot is a copy of it, never edited 
 | version | taken from | what changed |
 |---|---|---|
 | 1.0.0 | blocwerk `v1.27.1` | first snapshot. Its `info.version` is set to `1.0.0`: that release still wrote `v1`. Known defect of that release: `SplatQuality` has the default `1`; the wire value is `High` |
-| 1.1.0 | blocwerk `b206d79` (not released yet) | the app's routes outside the API-key prefixes (device link, account-less gym and public-wall reads, media, cache summary), the public-wall list, operation ids, sign-in schemes; `SplatQuality` defaults to `High` |
-| 1.2.0 | blocwerk `dc04a8b` (not released yet) | `GET /api/v1/info` with the contract versions the server implements and still serves; the document describes the client header, the version headers on every answer and the `426` for a client that is too old |
-| 1.3.0 | blocwerk `88b49c0` (not released yet) | wall-training labels: merge and split holds, each with a preview, and undo of such a change |
+| 1.1.0 | blocwerk `b206d79` (pre-release `1.28.0-1`) | the app's routes outside the API-key prefixes (device link, account-less gym and public-wall reads, media, cache summary), the public-wall list, operation ids, sign-in schemes; `SplatQuality` defaults to `High` |
+| 1.2.0 | blocwerk `dc04a8b` (pre-release `1.28.0-4`) | `GET /api/v1/info` with the contract versions the server implements and still serves; the document describes the client header, the version headers on every answer and the `426` for a client that is too old |
+| 1.3.0 | blocwerk `88b49c0` (`v1.28.0`) | wall-training labels: merge and split holds, each with a preview, and undo of such a change |
+| 1.6.0 | blocwerk `0131b39` (`v1.29.0`) | a gym's own grades and its setting plan; what a person reads before Wall Training, and that they read it |
+
+**1.4.0 and 1.5.0 were never served.** The numbers were used on feature branches only, each by two branches with
+different content; `0131b39` merged them together, from 1.3.0 straight to 1.6.0. They have no snapshot, and no server
+will ever name them.
 
 **Snapshots are kept**, and a released one never changes (the tests pin its sha256). One may go only after no server
 serves it.

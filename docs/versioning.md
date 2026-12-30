@@ -49,7 +49,7 @@ The app and the server ship separately, and an app can talk to instances other t
 API's version is independent of the server's release number and of this repository's tag.
 
 The snapshots are in [`openapi/app-api/`](../openapi/app-api), with tests on them. The server's side and its CI
-check are on blocwerk's main branch and not released yet.
+check are in blocwerk since `v1.28.0`.
 
 ### Version numbers
 
