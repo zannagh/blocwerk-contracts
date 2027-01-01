@@ -18,6 +18,7 @@ written by `build/update-openapi.sh`); a snapshot is a copy of it, never edited 
 | 1.24.0 | blocwerk `v1.33.0` | what waits for the signed-in person's answer, as a list and as a count for a badge (`/me/attention`, `/me/attention/count`); a deleted gym is not found everywhere, its climbs stay with their people |
 | 1.26.0 | blocwerk `v1.34.0` | includes 1.25.0, which no release served: how a hold product mounts, its set, prices per region, link and picture, which one of a set a hold is and how it is mounted, a wall's own version of a product (`GET /walls/{wallId}/hold-products/{productId}`); and whether a wall's photos are read only on its own runners |
 | 1.27.0 | blocwerk `v1.36.0` | a hold's 3D shape on a product or on one hold of its set, for a wall: send, take away, read (`/walls/{wallId}/hold-products/{productId}/model`), and the list `models` on a product |
+| 1.28.0 | blocwerk `v1.37.0` | who asks to join a wall: the request says that the person was told (`showsAccount`), the caller's own state has `account` (name, e-mail address, whether it is confirmed), and a pending request and its entry under `/me/attention` have `email` and `emailConfirmed` |
 
 **1.4.0 and 1.5.0 were never served.** The numbers were used on feature branches only, each by two branches with
 different content; `0131b39` merged them together, from 1.3.0 straight to 1.6.0. They have no snapshot, and no server
